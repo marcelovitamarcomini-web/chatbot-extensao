@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Configurar Chatbot Menu</title>
+    <link rel="stylesheet" href="options.css">
+  </head>
+  <body>
+    <main class="container">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Extensão corporativa</p>
+          <h1>Chatbot Menu</h1>
+          <p>Configure um atendimento inicial automático com opções fixas e transferência segura para atendente humano.</p>
+        </div>
+        <label class="switch">
+          <input id="enabled" type="checkbox">
+          <span>Ativar automação</span>
+        </label>
+      </header>
+
+      <section class="card warning">
+        <h2>Regras de segurança</h2>
+        <ul>
+          <li>A automação só roda em domínios liberados abaixo.</li>
+          <li>Nenhuma mensagem é enviada para APIs externas.</li>
+          <li>A opção 4 encerra o bot naquela conversa e aguarda atendimento humano.</li>
+          <li>Teste em homologação antes de usar em conversas reais.</li>
+        </ul>
+      </section>
+
+      <form id="configForm">
+        <section class="card">
+          <h2>Domínios permitidos</h2>
+          <label>
+            Um domínio por linha
+            <textarea id="allowedHosts" rows="4" placeholder="web.whatsapp.com&#10;chat.empresa.com"></textarea>
+          </label>
+        </section>
+
+        <section class="card">
+          <h2>Seletores da página de chat</h2>
+          <p class="help">Como cada sistema de conversa tem HTML diferente, informe os seletores CSS usados para encontrar conversa não lida, título, última mensagem recebida, campo de digitação e botão enviar.</p>
+          <div class="grid">
+            <label>Conversa não lida<input id="unreadConversation" placeholder="Ex.: [data-testid='cell-frame-container']:has(...)" required></label>
+            <label>Título da conversa<input id="conversationTitle" placeholder="Ex.: header [title]" required></label>
+            <label>Mensagens recebidas<input id="lastIncomingMessage" placeholder="Ex.: .message-in .selectable-text" required></label>
+            <label>Campo de mensagem<input id="messageInput" placeholder="Ex.: [contenteditable='true'][role='textbox']" required></label>
+            <label>Botão enviar<input id="sendButton" placeholder="Ex.: button[aria-label='Enviar']" required></label>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Texto do menu</h2>
+          <label>Saudação<textarea id="greeting" rows="3"></textarea></label>
+          <div id="options" class="options-grid"></div>
+          <label>Resposta inválida<textarea id="invalidReply" rows="4"></textarea></label>
+        </section>
+
+        <section class="card">
+          <h2>Tempos e repetição</h2>
+          <div class="grid">
+            <label>Intervalo de varredura (ms)<input id="scanIntervalMs" type="number" min="1000" max="30000"></label>
+            <label>Espera após abrir conversa (ms)<input id="afterOpenDelayMs" type="number" min="200" max="5000"></label>
+            <label>Espera após digitar (ms)<input id="afterTypeDelayMs" type="number" min="100" max="3000"></label>
+            <label>Cooldown por conversa (ms)<input id="conversationCooldownMs" type="number" min="60000" max="86400000"></label>
+          </div>
+        </section>
+
+        <div class="actions">
+          <button type="submit">Salvar configuração</button>
+          <button id="resetState" class="secondary" type="button">Limpar estado das conversas</button>
+          <span id="feedback" role="status"></span>
+        </div>
+      </form>
+    </main>
+    <script src="../content/defaults.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>
