@@ -1,0 +1,10 @@
+{
+  "name": "chatbot-extensao",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Extensão MV3 para chatbot corporativo simples com menu automatizado.",
+  "scripts": {
+    "validate": "node scripts/validate.js"
+  },
+  "devDependencies": {}
+}
